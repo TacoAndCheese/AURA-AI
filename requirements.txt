@@ -9,6 +9,7 @@ pillow
 passlib[bcrypt]
 python-jose[cryptography]
 pydantic[email]
+python-multipart
 
 #uvicorn main:app --reload
 #.\.venv\Scripts\Activate.ps1

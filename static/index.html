@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura AI</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="aurora-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Auth Screens -->
+    <div id="auth-container">
+        <div id="login-view" class="auth-box active">
+            <div class="logo">✨ Aura AI</div>
+            <input type="email" id="login-email" placeholder="Email address">
+            <input type="password" id="login-password" placeholder="Password">
+            <div id="login-error" class="error-msg"></div>
+            <button class="btn-primary" onclick="login()">Sign In</button>
+            <button class="btn-text" onclick="toggleAuth('register')">Create an account</button>
+        </div>
+
+        <div id="register-view" class="auth-box">
+            <div class="logo">✨ Aura AI</div>
+            <input type="email" id="reg-email" placeholder="Email address">
+            <input type="password" id="reg-password" placeholder="Password">
+            <div id="reg-error" class="error-msg"></div>
+            <button class="btn-primary" onclick="register()">Sign Up</button>
+            <button class="btn-text" onclick="toggleAuth('login')">Back to Login</button>
+        </div>
+    </div>
+
+    <!-- Chat App -->
+    <div id="chat-app">
+        <!-- Sidebar -->
+        <div id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">✨ Aura AI</div>
+                <button id="new-chat-btn" onclick="startNewChat(); toggleSidebar();">+ New Chat</button>
+            </div>
+            <div id="chat-list"></div>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="avatar">U</div>
+                    <div id="user-email">Loading...</div>
+                </div>
+                <!-- Clear Logout Button -->
+                <button class="btn-logout" onclick="logout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div id="main">
+            <div class="header">
+                <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+                <div class="model-name">Aura 1.0</div>
+                <!-- Clear Export Button -->
+                <button class="btn-export" onclick="exportChat()">
+                    <span>📥</span> Export Chat
+                </button>
+            </div>
+            
+            <div id="chat-container">
+                <div id="chat">
+                    <!-- Welcome Screen -->
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="welcome-logo">✨</div>
+                        <h1>How can I help you today?</h1>
+                        <div class="suggestions">
+                            <div class="suggestion-card" onclick="useSuggestion('Write a Python script to scrape a website.')">Write a Python script...</div>
+                            <div class="suggestion-card" onclick="useSuggestion('Explain quantum computing in simple terms.')">Explain quantum computing...</div>
+                            <div class="suggestion-card" onclick="useSuggestion('Create a 7-day workout plan for beginners.')">Create a workout plan...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="input-wrapper">
+                <div id="attachments-area" class="attachments-area"></div>
+                <div class="input-box">
+                    <input type="file" id="fileInput" style="display: none;" onchange="handleFileUpload(event)" accept=".txt,.md,.py,.js,.html,.css,.json,.csv,.pdf">
+                    <button class="icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach file">📎</button>
+                    <textarea id="input" placeholder="Message Aura AI..." rows="1" oninput="autoResize(this)" onkeydown="handleKeyDown(event)"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+                    <button class="stop-btn" id="stopBtn" onclick="stopStream()">■</button>
+                </div>
+                <div class="footer-text">Aura AI can make mistakes. Consider verifying important information.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

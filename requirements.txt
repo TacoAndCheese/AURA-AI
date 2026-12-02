@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+python-dotenv
+openai
+pypdf
+pollinations-client
+pillow
+passlib[bcrypt]
+python-jose[cryptography]
+pydantic[email]
+
+#uvicorn main:app --reload
+#.\.venv\Scripts\Activate.ps1
+#http://127.0.0.1:8000
